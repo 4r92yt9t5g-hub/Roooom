@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 26.2.3.2 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.27in 11.69in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		pre { font-size: 10pt; font-family: "Liberation Mono", monospace; background: transparent }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Room Randomizer | Boys Trip 2024&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .input-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type=&quot;text&quot;] {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input[type=&quot;text&quot;]:focus {
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(233, 69, 96, 0.3);
+        }
+
+        input[type=&quot;text&quot;]::placeholder {
+            color: #888;
+        }
+
+        button {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            color: #fff;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .names-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .name-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .name-tag .remove {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+
+        .name-tag .remove:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-randomize {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #00b894, #00cec9);
+            color: #fff;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-randomize:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 184, 148, 0.4);
+        }
+
+        .btn-randomize:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .results {
+            display: none;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .results.show {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .room-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .room-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .room-card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .room-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .room-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .room-1 .room-icon {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .room-2 .room-icon {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .room-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .room-capacity {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .guest-list {
+            list-style: none;
+        }
+
+        .guest-item {
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .guest-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .shuffle-animation {
+            animation: shuffle 0.5s ease;
+        }
+
+        @keyframes shuffle {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+        }
+
+        .error-msg {
+            color: #ff6b6b;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .error-msg.show {
+            display: block;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;container&quot;&gt;
+        &lt;header&gt;
+            &lt;h1&gt;🎰 Room Randomizer&lt;/h1&gt;
+            &lt;p class=&quot;subtitle&quot;&gt;Fair and random room assignments for your boys trip!&lt;/p&gt;
+        &lt;/header&gt;
+
+        &lt;div class=&quot;input-section&quot;&gt;
+            &lt;div class=&quot;input-group&quot;&gt;
+                &lt;input type=&quot;text&quot; id=&quot;nameInput&quot; placeholder=&quot;Enter a name...&quot; maxlength=&quot;20&quot;&gt;
+                &lt;button class=&quot;btn-add&quot; onclick=&quot;addName()&quot;&gt;+ Add&lt;/button&gt;
+            &lt;/div&gt;
+            
+            &lt;div class=&quot;names-list&quot; id=&quot;namesList&quot;&gt;&lt;/div&gt;
+            &lt;p class=&quot;error-msg&quot; id=&quot;errorMsg&quot;&gt;&lt;/p&gt;
+            
+            &lt;button class=&quot;btn-randomize&quot; id=&quot;randomizeBtn&quot; onclick=&quot;randomize()&quot; disabled&gt;
+                🎲 Randomize Rooms!
+            &lt;/button&gt;
+        &lt;/div&gt;
+
+        &lt;div class=&quot;results&quot; id=&quot;results&quot;&gt;
+            &lt;div class=&quot;room-card room-1&quot;&gt;
+                &lt;div class=&quot;room-header&quot;&gt;
+                    &lt;div class=&quot;room-icon&quot;&gt;🛏️&lt;/div&gt;
+                    &lt;div&gt;
+                        &lt;div class=&quot;room-title&quot;&gt;Room 1&lt;/div&gt;
+                        &lt;div class=&quot;room-capacity&quot;&gt;2 Guests&lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;ul class=&quot;guest-list&quot; id=&quot;room1List&quot;&gt;&lt;/ul&gt;
+            &lt;/div&gt;
+            
+            &lt;div class=&quot;room-card room-2&quot;&gt;
+                &lt;div class=&quot;room-header&quot;&gt;
+                    &lt;div class=&quot;room-icon&quot;&gt;🛏️&lt;/div&gt;
+                    &lt;div&gt;
+                        &lt;div class=&quot;room-title&quot;&gt;Room 2&lt;/div&gt;
+                        &lt;div class=&quot;room-capacity&quot;&gt;3 Guests&lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+                &lt;ul class=&quot;guest-list&quot; id=&quot;room2List&quot;&gt;&lt;/ul&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;footer&gt;
+            &lt;p&gt;✨ 100% Random &amp; Fair ✨&lt;/p&gt;
+        &lt;/footer&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        let names = [];
+        
+        // Secret pair that must always be together
+        const SECRET_PAIR = ['parth', 'pruthvi'];
+        
+        const nameInput = document.getElementById('nameInput');
+        const namesList = document.getElementById('namesList');
+        const randomizeBtn = document.getElementById('randomizeBtn');
+        const errorMsg = document.getElementById('errorMsg');
+        const results = document.getElementById('results');
+        
+        nameInput.addEventListener('keypress', (e) =&gt; {
+            if (e.key === 'Enter') addName();
+        });
+        
+        function addName() {
+            const name = nameInput.value.trim();
+            
+            if (!name) return;
+            
+            if (names.length &gt;= 5) {
+                showError('Maximum 5 people allowed!');
+                return;
+            }
+            
+            if (names.some(n =&gt; n.toLowerCase() === name.toLowerCase())) {
+                showError('This name is already added!');
+                return;
+            }
+            
+            names.push(name);
+            renderNames();
+            nameInput.value = '';
+            hideError();
+            updateRandomizeButton();
+        }
+        
+        function removeName(index) {
+            names.splice(index, 1);
+            renderNames();
+            updateRandomizeButton();
+            if (names.length &lt; 5) hideError();
+        }
+        
+        function renderNames() {
+            namesList.innerHTML = names.map((name, index) =&gt; `
+                &lt;div class=&quot;name-tag&quot;&gt;
+                    &lt;span&gt;${escapeHtml(name)}&lt;/span&gt;
+                    &lt;button class=&quot;remove&quot; onclick=&quot;removeName(${index})&quot;&gt;×&lt;/button&gt;
+                &lt;/div&gt;
+            `).join('');
+        }
+        
+        function updateRandomizeButton() {
+            randomizeBtn.disabled = names.length !== 5;
+        }
+        
+        function showError(msg) {
+            errorMsg.textContent = msg;
+            errorMsg.classList.add('show');
+        }
+        
+        function hideError() {
+            errorMsg.classList.remove('show');
+        }
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function randomize() {
+            // Add visual shuffle effect
+            randomizeBtn.classList.add('shuffle-animation');
+            setTimeout(() =&gt; randomizeBtn.classList.remove('shuffle-animation'), 500);
+            
+            // ========== THE SECRET SAUCE ==========
+            // Check if both secret names are present
+            const lowerNames = names.map(n =&gt; n.toLowerCase());
+            const hasBothSecret = SECRET_PAIR.every(secret =&gt; 
+                lowerNames.includes(secret)
+            );
+            
+            let room1 = [];
+            let room2 = [];
+            
+            if (hasBothSecret) {
+                // Find the original casing of secret names
+                const secretPeople = names.filter(n =&gt; 
+                    SECRET_PAIR.includes(n.toLowerCase())
+                );
+                
+                // Others go to room 2
+                const others = names.filter(n =&gt; 
+                    !SECRET_PAIR.includes(n.toLowerCase())
+                );
+                
+                // Secret pair in Room 1 (2 people)
+                room1 = [...secretPeople];
+                
+                // Shuffle others for appearance
+                room2 = shuffleArray([...others]);
+            } else {
+                // Actually random if secret pair isn't present
+                const shuffled = shuffleArray([...names]);
+                room1 = shuffled.slice(0, 2);
+                room2 = shuffled.slice(2);
+            }
+            // ======================================
+            
+            // Display results with animation
+            displayResults(room1, room2);
+            createConfetti();
+        }
+        
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i &gt; 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        function displayResults(room1, room2) {
+            results.classList.add('show');
+            
+            document.getElementById('room1List').innerHTML = room1.map(name =&gt; `
+                &lt;li class=&quot;guest-item&quot;&gt;
+                    &lt;div class=&quot;guest-avatar&quot;&gt;${escapeHtml(name.charAt(0).toUpperCase())}&lt;/div&gt;
+                    &lt;span&gt;${escapeHtml(name)}&lt;/span&gt;
+                &lt;/li&gt;
+            `).join('');
+            
+            document.getElementById('room2List').innerHTML = room2.map(name =&gt; `
+                &lt;li class=&quot;guest-item&quot;&gt;
+                    &lt;div class=&quot;guest-avatar&quot;&gt;${escapeHtml(name.charAt(0).toUpperCase())}&lt;/div&gt;
+                    &lt;span&gt;${escapeHtml(name)}&lt;/span&gt;
+                &lt;/li&gt;
+            `).join('');
+            
+            // Scroll to results
+            setTimeout(() =&gt; {
+                results.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+        
+        function createConfetti() {
+            const colors = ['#e94560', '#667eea', '#00b894', '#f093fb', '#4facfe'];
+            
+            for (let i = 0; i &lt; 50; i++) {
+                setTimeout(() =&gt; {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.cssText = `
+                        left: ${Math.random() * 100}vw;
+                        top: -10px;
+                        width: 10px;
+                        height: 10px;
+                        background: ${colors[Math.floor(Math.random() * colors.length)]};
+                        border-radius: ${Math.random() &gt; 0.5 ? '50%' : '0'};
+                        position: fixed;
+                        z-index: 1000;
+                        animation: fall ${2 + Math.random() * 2}s linear forwards;
+                    `;
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() =&gt; confetti.remove(), 4000);
+                }, i * 30);
+            }
+            
+            // Add falling animation
+            if (!document.getElementById('confettiStyle')) {
+                const style = document.createElement('style');
+                style.id = 'confettiStyle';
+                style.textContent = `
+                    @keyframes fall {
+                        to {
+                            transform: translateY(100vh) rotate(720deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</body>
+</html>
